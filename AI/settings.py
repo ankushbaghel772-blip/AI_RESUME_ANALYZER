@@ -1,4 +1,4 @@
-
+```python
 """
 Django settings for AI project.
 Configured for AI Resume Analysis System.
@@ -6,9 +6,11 @@ Configured for AI Resume Analysis System.
 
 from pathlib import Path
 import os
+
 from dotenv import load_dotenv
 from django.core.exceptions import ImproperlyConfigured
 from django.contrib.messages import constants as messages
+
 
 # --------------------------------------------------
 # BASE DIRECTORY
@@ -19,13 +21,17 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Load .env file for local development
 load_dotenv(BASE_DIR / ".env")
 
+
 # --------------------------------------------------
 # DEBUG CONFIGURATION
 # --------------------------------------------------
 
 DEBUG = os.environ.get("DEBUG", "False").lower() in (
-    "true", "1", "yes"
+    "true",
+    "1",
+    "yes",
 )
+
 
 # --------------------------------------------------
 # SECRET KEY
@@ -43,19 +49,25 @@ if not SECRET_KEY:
             "SECRET_KEY environment variable must be set."
         )
 
+
 # --------------------------------------------------
 # ALLOWED HOSTS
 # --------------------------------------------------
 
 DEFAULT_HOSTS = (
-    "localhost,127.0.0.1,"
+    "localhost,"
+    "127.0.0.1,"
+    "testserver,"
+    "ai-resume-analyzer-e4mo.onrender.com,"
+    "ai-resume-analyzer-vyys.onrender.com,"
     "ai-resume-analyzer-y6gx-git-main-ankush-0737.vercel.app,"
     "ai-resume-analyzer-y6gx-2ii9grzfd-ankush-0737.vercel.app,"
     "ai-resume-analyzer-xmjb-eta.vercel.app"
 )
 
 _raw_allowed_hosts = os.environ.get(
-    "ALLOWED_HOSTS", DEFAULT_HOSTS
+    "ALLOWED_HOSTS",
+    DEFAULT_HOSTS,
 )
 
 ALLOWED_HOSTS = [
@@ -64,8 +76,6 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
-if "testserver" not in ALLOWED_HOSTS:
-    ALLOWED_HOSTS.append("testserver")
 
 # --------------------------------------------------
 # INSTALLED APPLICATIONS
@@ -78,8 +88,10 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+
     "resumeapp",
 ]
+
 
 # --------------------------------------------------
 # MIDDLEWARE
@@ -95,7 +107,13 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
+
+# --------------------------------------------------
+# URL CONFIGURATION
+# --------------------------------------------------
+
 ROOT_URLCONF = "AI.urls"
+
 
 # --------------------------------------------------
 # TEMPLATES
@@ -117,25 +135,58 @@ TEMPLATES = [
     },
 ]
 
+
+# --------------------------------------------------
+# WSGI APPLICATION
+# --------------------------------------------------
+
 WSGI_APPLICATION = "AI.wsgi.application"
+
 
 # --------------------------------------------------
 # DATABASE CONFIGURATION
 # --------------------------------------------------
 
 USE_MYSQL = os.environ.get(
-    "USE_MYSQL", "False"
-).lower() in ("true", "1", "yes")
+    "USE_MYSQL",
+    "False",
+).lower() in (
+    "true",
+    "1",
+    "yes",
+)
 
 if USE_MYSQL:
+
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.mysql",
-            "NAME": os.environ.get("DB_NAME", "ai_resume_db"),
-            "USER": os.environ.get("DB_USER", "root"),
-            "PASSWORD": os.environ.get("DB_PASSWORD", ""),
-            "HOST": os.environ.get("DB_HOST", "localhost"),
-            "PORT": os.environ.get("DB_PORT", "3306"),
+
+            "NAME": os.environ.get(
+                "DB_NAME",
+                "ai_resume_db",
+            ),
+
+            "USER": os.environ.get(
+                "DB_USER",
+                "root",
+            ),
+
+            "PASSWORD": os.environ.get(
+                "DB_PASSWORD",
+                "",
+            ),
+
+            "HOST": os.environ.get(
+                "DB_HOST",
+                "localhost",
+            ),
+
+            "PORT": os.environ.get(
+                "DB_PORT",
+                "3306",
+            ),
+
             "OPTIONS": {
                 "charset": "utf8mb4",
                 "init_command": (
@@ -144,13 +195,16 @@ if USE_MYSQL:
             },
         }
     }
+
 else:
+
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
             "NAME": BASE_DIR / "db.sqlite3",
         }
     }
+
 
 # --------------------------------------------------
 # PASSWORD VALIDATION
@@ -183,15 +237,19 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+
 # --------------------------------------------------
 # INTERNATIONALIZATION
 # --------------------------------------------------
 
 LANGUAGE_CODE = "en-us"
+
 TIME_ZONE = "UTC"
 
 USE_I18N = True
+
 USE_TZ = True
+
 
 # --------------------------------------------------
 # STATIC FILES
@@ -205,20 +263,26 @@ STATICFILES_DIRS = [
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+
 # --------------------------------------------------
 # MEDIA / RESUME UPLOADS
 # --------------------------------------------------
 
 MEDIA_URL = "/media/"
+
 MEDIA_ROOT = BASE_DIR / "media"
+
 
 # --------------------------------------------------
 # AUTHENTICATION REDIRECTS
 # --------------------------------------------------
 
 LOGIN_URL = "login"
+
 LOGIN_REDIRECT_URL = "dashboard"
+
 LOGOUT_REDIRECT_URL = "home"
+
 
 # --------------------------------------------------
 # DJANGO MESSAGE TAGS
@@ -232,8 +296,26 @@ MESSAGE_TAGS = {
     messages.ERROR: "danger",
 }
 
+
+# --------------------------------------------------
+# SECURITY SETTINGS
+# --------------------------------------------------
+
+# HTTPS settings for production
+if not DEBUG:
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+
+    SECURE_PROXY_SSL_HEADER = (
+        "HTTP_X_FORWARDED_PROTO",
+        "https",
+    )
+
+
 # --------------------------------------------------
 # DEFAULT PRIMARY KEY
 # --------------------------------------------------
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+```
