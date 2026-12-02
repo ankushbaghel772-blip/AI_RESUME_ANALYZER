@@ -1,9 +1,8 @@
-```python
+
 """
 Django settings for AI project.
 Configured for AI Resume Analysis System.
 """
-
 from pathlib import Path
 import os
 
@@ -318,4 +317,3 @@ if not DEBUG:
 # --------------------------------------------------
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-```
